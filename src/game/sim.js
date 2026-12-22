@@ -165,7 +165,7 @@ export class Sim {
   ko(F, o) { if (this.training) { o.hp = o.maxHp; o.grogs = 0; return; } if (this.over) return; o.hp = 0; F.ot = 0; this.over = { winner: F.i, at: this.time, by: this.pair?.name || F.anim }; this.live = false; if (this.pair?.A !== F && F.mode !== 'attack') F.set('free', 'relax'); this.emit('ko', { i: F.i, o: o.i }); }
   toDown(F, lie, hip = [0, 0, 0], turn = 0) { const c = Math.cos(F.yaw), s = Math.sin(F.yaw); F.x += hip[0] * c + hip[2] * s; F.z += -hip[0] * s + hip[2] * c; F.yaw += turn * RAD; F.lie = lie; F.set('down', lie === 'dn' ? 'lieDn' : 'lieUp'); F.gh = 0; F.mounted = false; F.downT = Math.max(F.downT || 0, 74); if (F.i !== undefined && this.training && F.i === 1) F.downT = 60; }
   useWep(F) { if (F.wep && --F.wep.uses <= 0) { this.emit('wepBreak', { i: F.i, k: F.wep.k }); F.wep = null; } }
-  dropWep(o) { const id = ++this.itemId; this.items.push({ id, k: o.wep.k, x: o.x, z: o.z, y: 1, vx: this.r() * 2 - 1, vz: this.r() * 2 - 1, vy: 2, fly: 0, air: 1 }); this.emit('drop', { i: o.i }); o.wep = null; }
+  dropWep(o) { const id = ++this.itemId, c = -Math.cos(o.yaw), s = Math.sin(o.yaw); this.items.push({ id, k: o.wep.k, x: o.x + c * 0.4, z: o.z + s * 0.4, y: 1, vx: c * 0.9 + this.r() - 0.5, vz: s * 0.9 + this.r() - 0.5, vy: 2, fly: 0, air: 1 }); this.emit('drop', { i: o.i }); o.wep = null; }
   itemId = 0;
 
   // ---- grappling ----

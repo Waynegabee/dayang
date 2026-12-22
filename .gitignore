@@ -5,3 +5,5 @@ assets/fonts/*.ttf
 shots/
 HANDOFF.md
 *.log
+blender_src/
+__pycache__/
