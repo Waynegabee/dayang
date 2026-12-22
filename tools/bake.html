@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>bake</title><canvas id="gl" style="width:640px;height:400px"></canvas><script type="module">
+import { fontsReady } from '/src/ui/fonts.js'; import { Stage, makeRig, portrait } from '/src/game/view.js'; import { Menu3D } from '/src/game/menu3d.js'; import { ROSTER } from '/src/game/roster.js';
+await fontsReady; const st = new Stage(document.getElementById('gl')), out = {}, m = new Menu3D(st); 
+for (const a of ['fish','garage','night','roof']) { await st.setArena(a); m.view([0.6,1.7,6.2],[0,1.5,-1.5],42,true); for (let i=0;i<3;i++) m.frame(0.02); const c=document.createElement('canvas'); c.width=480; c.height=300; m.frame(0.02); const g=st.r.domElement; c.getContext('2d').drawImage(g,0,0,480,300); out['arena_'+a]=c.toDataURL('image/jpeg',0.8); }
+for (const d of ROSTER) { const r = await makeRig(d, null); out[d.id] = portrait(st, r, 320); out['vs_' + d.id] = portrait(st, r, 1000, true); r.dispose(); }
+window.out = out; document.title='ready';
+</script>

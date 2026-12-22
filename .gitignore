@@ -1,0 +1,7 @@
+node_modules/
+dist/
+audio_src/
+assets/fonts/*.ttf
+shots/
+HANDOFF.md
+*.log
